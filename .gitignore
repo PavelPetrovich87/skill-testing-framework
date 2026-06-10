@@ -1,3 +1,6 @@
-docs/
+# Ignore everything in docs/ except the testing runbook (needed on test VMs)
+docs/*
+!docs/testing/
+
 .DS_Store
 node_modules/

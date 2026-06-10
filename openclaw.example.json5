@@ -1,0 +1,52 @@
+// OpenClaw configuration for the Skill Evolution Loop.
+//
+// Copy to ~/.openclaw/openclaw.json and replace the <...> placeholders.
+// Source of truth: docs/testing/OpenClaw Skill Evolution Loop — Implementation Plan.md §3.1
+//
+// Paths below assume ~/skill-lab points at this repo's skill-lab/ directory.
+// See README.md "Bootstrap a test VM" for the symlink step.
+{
+  agents: {
+    defaults: {
+      subagents: {
+        runTimeoutSeconds: 1800, // hard kill for hung runners
+      },
+    },
+    list: [
+      {
+        // The agent YOU talk to. Spawns runners and judges; sees everything.
+        id: "harness-orchestrator",
+        workspace: "~/skill-lab",
+        tools: { profile: "coding" }, // includes sessions_spawn / sessions_yield / subagents
+      },
+      {
+        // Clean room. Runs the skill under test against ONE corpus repo.
+        // Must NOT see ground-truth/, rubric/, golden/, or other runners' output.
+        id: "harness-runner",
+        workspace: "~/skill-lab/runner-ws",
+        model: { primary: "<target-model>" }, // fixed "production condition" model
+        tools: {
+          profile: "coding",
+          deny: ["sessions_*", "subagents", "web_*", "message"], // fs + exec only
+        },
+        // STRONGLY RECOMMENDED: sandbox so the runner physically cannot read ground-truth/.
+        // Mount only: runner-ws + the one corpus repo + runs/<id>/<repo>.
+        // sandbox: { ... },
+      },
+      {
+        // Scores one runner output against ground truth + rubric.
+        // Use a DIFFERENT model family than the runner to reduce self-preference bias.
+        id: "harness-judge",
+        workspace: "~/skill-lab/judge-ws",
+        model: { primary: "<strong-judge-model, different family than runner>" },
+        tools: {
+          profile: "coding",
+          deny: ["sessions_*", "subagents", "web_*"],
+        },
+      },
+    ],
+  },
+  tools: {
+    sessions: { visibility: "tree" }, // orchestrator sees only its own spawned children
+  },
+}
