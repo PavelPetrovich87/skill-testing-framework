@@ -50,8 +50,12 @@ ls skill-lab/corpus/                                       # 6 repos
 cat skill-lab/skill/skills/agent-harness-p2/SKILL.md       # the skill
 cat skill-lab/runner-ws/skills/agent-harness-p2/SKILL.md   # symlink must resolve to the same file
 
-# 3. Make the docs' ~/skill-lab paths valid
-ln -s "$(pwd)/skill-lab" ~/skill-lab
+# 3. Create the ~/skill-lab symlink (REQUIRED — all docs and configs use this path)
+#    Point it at the skill-lab directory inside wherever you cloned the repo.
+#    Example if cloned to /root/.openclaw/workspace/skill-testing-framework/:
+ln -s /root/.openclaw/workspace/skill-testing-framework/skill-lab ~/skill-lab
+#    Or if you cloned elsewhere, adjust the source path accordingly.
+#    Verify: ls ~/skill-lab/corpus  # must show 6 repos
 
 # 4. Configure OpenClaw agents
 cp openclaw.example.json5 ~/.openclaw/openclaw.json   # then edit <target-model> / <judge-model>
