@@ -1,6 +1,6 @@
 [submodule "skill-lab/skill"]
 	path = skill-lab/skill
-	url = ./skill-lab/skill
+	url = https://github.com/PavelPetrovich87/harness-validator.git
 [submodule "skill-lab/corpus"]
 	path = skill-lab/corpus
-	url = ./skill-lab/corpus
+	url = https://github.com/PavelPetrovich87/harness-test-corpus.git
