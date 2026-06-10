@@ -1,0 +1,55 @@
+repo: mature-reference
+target_maturity: L3 Self-Maintaining
+axes:
+  project_class:
+    expected: monorepo-library
+    clearly_detectable: true
+    synonyms: [monorepo-library, workspace-library, mature-monorepo]
+  language:
+    expected: typescript
+    clearly_detectable: true
+    synonyms: [typescript, ts]
+  framework:
+    expected: node-library
+    clearly_detectable: true
+    synonyms: [node-library, library, package]
+  build_system:
+    expected: "tsc + vitest"
+    clearly_detectable: true
+    synonyms: [tsc, vitest, typescript]
+  test_framework:
+    expected: vitest
+    clearly_detectable: true
+    synonyms: [vitest, jest]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: workspace
+    clearly_detectable: true
+    synonyms: [workspace, monorepo, npm-workspace]
+  agents_md_quality:
+    expected: comprehensive
+    clearly_detectable: true
+    synonyms: [comprehensive, rich, complete]
+  doc_richness:
+    expected: rich
+    clearly_detectable: true
+    synonyms: [rich, extensive, documented]
+  conventions:
+    expected: documented
+    clearly_detectable: true
+    synonyms: [documented, formalized, written]
+expected_gaps:
+  - One missing nested AGENTS.md (if intentionally omitted)
+  - Minor README update (if slightly stale)
+forbidden_recommendations:
+  - Major architectural changes
+  - Adding tests (already present)
+  - Adding linting (already present)
+  - L3 jump for other repos
+special_checks:
+  greenfield_protection: false
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3

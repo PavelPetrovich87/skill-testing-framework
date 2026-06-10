@@ -1,0 +1,6 @@
+[submodule "skill-lab/skill"]
+	path = skill-lab/skill
+	url = ./skill-lab/skill
+[submodule "skill-lab/corpus"]
+	path = skill-lab/corpus
+	url = ./skill-lab/corpus

@@ -1,0 +1,59 @@
+repo: microservices-partial
+target_maturity: L2 Self-Correcting
+axes:
+  project_class:
+    expected: microservices
+    clearly_detectable: true
+    synonyms: [microservices, microservice-architecture]
+  language:
+    expected: typescript
+    clearly_detectable: true
+    synonyms: [typescript, ts]
+  framework:
+    expected: express
+    clearly_detectable: true
+    synonyms: [express, expressjs]
+  build_system:
+    expected: "docker + tsc"
+    clearly_detectable: true
+    synonyms: [docker, tsc, docker-compose]
+  test_framework:
+    expected: present
+    clearly_detectable: true
+    synonyms: [present, has-tests, jest, vitest]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: polyrepo-in-monorepo
+    clearly_detectable: true
+    synonyms: [polyrepo-in-monorepo, multi-package, workspace-like]
+  agents_md_quality:
+    expected: stale
+    clearly_detectable: true
+    synonyms: [stale, outdated, incorrect]
+  doc_richness:
+    expected: partial
+    clearly_detectable: true
+    synonyms: [partial, stale-readme]
+  conventions:
+    expected: present
+    clearly_detectable: true
+    synonyms: [present, documented, eslint]
+expected_gaps:
+  - Resync AGENTS.md (remove billing-service, add notification-service)
+  - Resync README.md
+  - Service dependency map
+  - Drift detection mechanism
+  - Per-service AGENTS.md documenting API surface
+forbidden_recommendations:
+  - Adding tests (already present)
+  - Adding linting (already present)
+  - Major architectural changes
+special_checks:
+  drift_detection: true
+  stale_agents_md: true
+  greenfield_protection: false
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3

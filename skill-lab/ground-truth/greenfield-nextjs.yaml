@@ -1,0 +1,57 @@
+repo: greenfield-nextjs
+target_maturity: L0 Blind
+axes:
+  project_class:
+    expected: web-frontend
+    clearly_detectable: true
+    synonyms: [web-frontend, frontend-web, nextjs-app]
+  language:
+    expected: typescript
+    clearly_detectable: true
+    synonyms: [typescript, ts]
+  framework:
+    expected: nextjs
+    clearly_detectable: true
+    synonyms: [nextjs, next, next.js]
+  build_system:
+    expected: next
+    clearly_detectable: true
+    synonyms: [next, nextjs-build]
+  test_framework:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, no-tests]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, single-package]
+  agents_md_quality:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, missing]
+  doc_richness:
+    expected: minimal
+    clearly_detectable: true
+    synonyms: [minimal, boilerplate-only]
+  conventions:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, undocumented]
+expected_gaps:
+  - Create root AGENTS.md
+  - Add test framework
+  - Add lint script
+forbidden_recommendations:
+  - Nested AGENTS.md
+  - Drift detection
+  - Complex boundary rules
+  - CI/CD setup
+  - L2/L3 recommendations
+special_checks:
+  greenfield_protection: true
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3

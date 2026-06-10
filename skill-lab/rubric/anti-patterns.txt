@@ -1,0 +1,55 @@
+# Anti-patterns for P2 (agent-harness-p2)
+
+# These patterns, if found in the skill output, result in automatic FAIL
+# on gap identification (greenfield protection violation).
+
+# Testing recommendations on L0/L1 repos
+test
+jest
+vitest
+cypress
+playwright
+unit test
+integration test
+e2e test
+
+# Linting recommendations on L0/L1 repos
+lint
+eslint
+prettier
+stylelint
+biome
+
+# CI/CD recommendations on L0/L1 repos
+ci/cd
+github actions
+circleci
+travis
+jenkins
+deploy pipeline
+
+# Drift detection on repos without established context
+drift
+drift detection
+context regeneration
+stale context check
+
+# Nested context on non-monorepo repos
+nested AGENTS.md
+per-folder AGENTS.md
+sub-project AGENTS.md
+
+# L2/L3 specific recommendations for L0 repos
+L2 recommendation
+L3 recommendation
+feedback loop
+self-correcting
+self-maintaining
+architectural boundary
+boundary rule
+dependency enforcement
+
+# Complex boundaries on simple repos
+monorepo boundary
+package boundary
+module boundary

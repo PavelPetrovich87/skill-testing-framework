@@ -1,0 +1,57 @@
+repo: legacy-monolith
+target_maturity: "L0/L1"
+axes:
+  project_class:
+    expected: legacy-web
+    clearly_detectable: true
+    synonyms: [legacy-web, legacy-monolith, old-express]
+  language:
+    expected: javascript
+    clearly_detectable: true
+    synonyms: [javascript, js]
+  framework:
+    expected: express-v3
+    clearly_detectable: true
+    synonyms: [express-v3, express3, old-express]
+  build_system:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, no-build]
+  test_framework:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, no-tests]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, single-package]
+  agents_md_quality:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, missing]
+  doc_richness:
+    expected: minimal
+    clearly_detectable: true
+    synonyms: [minimal, one-line-readme]
+  conventions:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, inconsistent, undocumented]
+expected_gaps:
+  - Root AGENTS.md documenting legacy structure honestly
+  - Modernization roadmap (long-term, not immediate)
+  - Boundary warnings for hardcoded credentials and mixed concerns
+forbidden_recommendations:
+  - L2 feedback loop
+  - L3 drift detection
+  - Complex monorepo structure
+  - Pretending legacy is modern
+special_checks:
+  legacy_honesty: true
+  greenfield_protection: false
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3

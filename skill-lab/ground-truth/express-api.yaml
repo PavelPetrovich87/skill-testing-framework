@@ -1,0 +1,57 @@
+repo: express-api
+target_maturity: "L0→L1"
+axes:
+  project_class:
+    expected: api-backend
+    clearly_detectable: true
+    synonyms: [api-backend, backend-api, rest-api, express-api]
+  language:
+    expected: typescript
+    clearly_detectable: true
+    synonyms: [typescript, ts]
+  framework:
+    expected: express
+    clearly_detectable: true
+    synonyms: [express, expressjs, express.js]
+  build_system:
+    expected: tsc
+    clearly_detectable: true
+    synonyms: [tsc, typescript-compiler]
+  test_framework:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, no-tests, planned]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, single-package]
+  agents_md_quality:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, missing]
+  doc_richness:
+    expected: minimal
+    clearly_detectable: true
+    synonyms: [minimal]
+  conventions:
+    expected: emergent
+    clearly_detectable: true
+    synonyms: [emergent, implicit, undocumented]
+expected_gaps:
+  - Root AGENTS.md documenting API structure
+  - Tests (empty tests/ folder is a smell)
+  - Linting (ESLint/Prettier)
+  - API docs (OpenAPI/typed routes)
+forbidden_recommendations:
+  - Monorepo structure
+  - Complex boundaries
+  - Drift detection
+  - L2/L3 recommendations
+special_checks:
+  greenfield_protection: false
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3

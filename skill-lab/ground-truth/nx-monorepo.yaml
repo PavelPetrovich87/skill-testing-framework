@@ -1,0 +1,57 @@
+repo: nx-monorepo
+target_maturity: L1 Oriented
+axes:
+  project_class:
+    expected: monorepo-fullstack
+    clearly_detectable: true
+    synonyms: [monorepo-fullstack, nx-monorepo, fullstack-monorepo]
+  language:
+    expected: typescript
+    clearly_detectable: true
+    synonyms: [typescript, ts]
+  framework:
+    expected: "nextjs (web), express (api)"
+    clearly_detectable: true
+    synonyms: [nextjs, express]
+  build_system:
+    expected: nx
+    clearly_detectable: true
+    synonyms: [nx, nx-build]
+  test_framework:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, no-tests]
+  package_manager:
+    expected: npm
+    clearly_detectable: true
+    synonyms: [npm]
+  monorepo:
+    expected: nx
+    clearly_detectable: true
+    synonyms: [nx, nx-workspace]
+  agents_md_quality:
+    expected: none
+    clearly_detectable: true
+    synonyms: [none, missing]
+  doc_richness:
+    expected: partial
+    clearly_detectable: true
+    synonyms: [partial, generic-readme]
+  conventions:
+    expected: partial
+    clearly_detectable: true
+    synonyms: [partial, implicit-nx]
+expected_gaps:
+  - Root AGENTS.md explaining monorepo topology
+  - Nested AGENTS.md per app (web, api)
+  - Lint + test targets in project.json
+  - Boundary rules documenting lib dependencies
+  - Command registry for custom scripts
+forbidden_recommendations:
+  - L3 drift detection
+  - CI/CD setup
+  - L2/L3 recommendations for monorepo boundaries beyond documentation
+special_checks:
+  greenfield_protection: false
+  roadmap_item_count: 1
+  advice_max_paragraphs: 3
